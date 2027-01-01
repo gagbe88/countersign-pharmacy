@@ -8,5 +8,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install pillow gtts && python demo.py && ls -lh demo.mp4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu && pip install pillow gtts && python demo.py && ls -lh demo.mp4
       - run: git config user.name bot && git config user.email bot@github.com && git add demo.mp4 && git commit -m 'Add demo video' && git push
